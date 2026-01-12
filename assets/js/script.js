@@ -48,5 +48,5 @@ async function showTemperatureExample() {
   }
 }
 
-// Tornar a função acessível globalmente (útil para testes/exemplos no console)
+// Tornar a função mais acessível globalmente (útil para testes/exemplos no console)
 window.getCurrentTemperature = getCurrentTemperature;
