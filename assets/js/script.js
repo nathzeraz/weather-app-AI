@@ -5,9 +5,29 @@ const result = document.getElementById("result");
 form.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const city = cityInput.value;
-  result.innerHTML = `<p>Buscando clima para ${city}...</p>`;
+  const city = cityInput.value.trim();
+
+  // VALIDAÇÃO
+  if (city === "") {
+    result.innerHTML = "<p>Por favor, informe o nome da cidade.</p>";
+    return; // interrompe o fluxo
+  }
+
+  buscarClima(city);
 });
+
+  // Se passou na validação
+async function buscarClima(city) {
+  result.innerHTML = `<p>Buscando clima para ${city}...</p>`;
+
+    try {
+        const temp = await getCurrentTemperature(-23.55, -46.63); // Exemplo fixo: São Paulo (lat, lon)
+        result.innerHTML = `<p>Temperatura atual em ${city}: ${temp}°C</p>`;
+    } catch (err) {
+        console.error(err);
+        result.innerHTML = `<p>Não foi possível obter a temperatura.</p>`;
+    }
+}
 
 // Função para obter temperatura atual usando Open-Meteo
 /**
